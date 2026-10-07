@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <HHTargetFramework>net9.0</HHTargetFramework>
+	<TargetFramework>$(HHWpfClientTargetFramework)</TargetFramework>
+	<HHWindowsPlatformVersion>10.0.17763.0</HHWindowsPlatformVersion>
+	<HHWpfClientTargetFramework>$(HHTargetFramework)-windows$(HHWindowsPlatformVersion)</HHWpfClientTargetFramework>
+	<DevExpressVersion>24.2</DevExpressVersion>
+    <Nullable>disable</Nullable>
+	<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>
