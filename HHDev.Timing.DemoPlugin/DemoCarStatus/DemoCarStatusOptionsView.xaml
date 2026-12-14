@@ -1,0 +1,14 @@
+﻿<UserControl x:Class="HHDev.Timing.DemoPlugin.DemoCarStatus.DemoCarStatusOptionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Shown in HH Timing's options panel, which gives these plain controls its text colour and font. The data context is
+         the display's CarStatus. -->
+    <StackPanel>
+        <CheckBox Content="Show drivers"
+                  IsChecked="{Binding ShowDrivers}" />
+        <TextBlock Margin="0,6,0,0"
+                   TextWrapping="Wrap"
+                   Opacity="0.7"
+                   Text="Lists how long each driver of the car has driven and may still drive." />
+    </StackPanel>
+</UserControl>
