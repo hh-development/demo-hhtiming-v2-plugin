@@ -45,7 +45,7 @@
                             <TextBlock Grid.Column="1" HorizontalAlignment="Right">
                                 <TextBlock.Text>
                                     <MultiBinding Converter="{StaticResource RemainingTime}">
-                                        <Binding Path="Car.Custom.DriveTimeRemaining" />
+                                        <Binding Path="Car.Custom.DriveTimeRemaining.Current" />
                                         <Binding Path="Options.InMinutes" RelativeSource="{RelativeSource AncestorType=UserControl}" />
                                     </MultiBinding>
                                 </TextBlock.Text>

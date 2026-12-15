@@ -36,7 +36,7 @@
 
             <!-- Context.SelectedCar.Custom.DriveTime is a record: its Drivers list binds as a read-only collection of records. Times are seconds. -->
             <StackPanel Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" Margin="20,0">
-                <TextBlock Text="{Binding Context.SelectedCar.Custom.DriveTime.Driven, StringFormat=Driven {0:0} s}" FontSize="24" />
+                <TextBlock Text="{Binding Context.SelectedCar.Custom.DriveTime.Driven.Current, StringFormat=Driven {0:0} s}" FontSize="24" />
                 <ItemsControl ItemsSource="{Binding Context.SelectedCar.Custom.DriveTime.Drivers}"
                               Visibility="{Binding ShowDrivers, Converter={StaticResource BooleanToVisibility}}">
                     <ItemsControl.ItemTemplate>
@@ -48,8 +48,8 @@
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding Driver.ShortName}" FontSize="24" />
-                                <TextBlock Text="{Binding Driven, StringFormat={}{0:0} s}" FontSize="24" Grid.Column="1" HorizontalAlignment="Right" />
-                                <TextBlock Text="{Binding Remaining, StringFormat={}{0:0} s left}" FontSize="24" Grid.Column="2" HorizontalAlignment="Right" />
+                                <TextBlock Text="{Binding Driven.Current, StringFormat={}{0:0} s}" FontSize="24" Grid.Column="1" HorizontalAlignment="Right" />
+                                <TextBlock Text="{Binding Remaining.Current, StringFormat={}{0:0} s left}" FontSize="24" Grid.Column="2" HorizontalAlignment="Right" />
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

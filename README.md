@@ -10,10 +10,14 @@ The demo uses one plugin class in one DLL. It registers two session calculators 
 - **A session calculator** shows the unused portion of a 65-minute stint allowance in `Car.Custom.DriveTimeRemaining`.
   It counts down while the car is on track and holds the value at pit-in until the next stint starts. A loaded session
   shows the last stint's remaining allowance. A blank means the car has no stint. Zero means it used the full allowance.
+  It is a `CountingDuration` with a stop time, so the calculator sets it only when a stint changes and HH Timing counts
+  it. A column shows `Car.Custom.DriveTimeRemaining`, moving in whole seconds while it counts. A view reads
+  `Car.Custom.DriveTimeRemaining.Current`, in seconds.
 - **A reference**: `Car.Custom.FourthBestLap` points at each car's fourth fastest lap, so scoreboard columns and
   views read the lap itself, such as `Car.Custom.FourthBestLap.Time`.
 - **A record**: `Car.Custom.DriveTime`, how long the car and each of its drivers have driven, and how long each driver
-  may still drive (a 2 hour maximum per driver, a demo value). The car status display binds its list of drivers.
+  may still drive (a 2 hour maximum per driver, a demo value). Its times are counting values too, taken from each
+  driver's `DrivingTime`. The car status display binds its list of drivers.
 
 ## Build
 
