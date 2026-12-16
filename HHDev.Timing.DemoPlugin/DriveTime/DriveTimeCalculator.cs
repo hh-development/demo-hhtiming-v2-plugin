@@ -81,23 +81,26 @@ public sealed class DriveTimeCalculator : ISessionCalculatorDefinition
         private void UpdateRemaining(IDataCacheCar car)
         {
             var stint = car.Stints.Count > 0 ? car.Stints[^1] : null;
-            if (stint == null)
+            var end = stint?.Finished == true ? stint.EndTime?.SessionTime : context.Session.SessionTime;
+            var stintSeconds = end - stint?.StartTime?.SessionTime;
+            if (stintSeconds == null)
             {
                 context.Clear(car, driveTimeRemaining);
                 return;
             }
 
-            var end = stint.Finished ? stint.EndSessionTime : context.Session.SessionTime;
-            var stintSeconds = end - stint.StartSessionTime;
-            context.Set(car, driveTimeRemaining, Seconds(MAXIMUM_STINT_SECONDS - stintSeconds));
+            context.Set(car, driveTimeRemaining, Seconds(MAXIMUM_STINT_SECONDS - stintSeconds.Value));
         }
 
         // An equal record is not sent again, so whole seconds keep it from changing on every tick.
         private void UpdateDriveTime(IDataCacheCar car)
         {
-            var drivers = car.Drivers.Select(x => new DriverDriveTime(x, Seconds(x.DrivingTime), Seconds(MAXIMUM_DRIVER_SECONDS - x.DrivingTime))).ToArray();
-            context.Set(car, driveTime, new CarDriveTime(Seconds(car.Drivers.Sum(x => x.DrivingTime)), drivers));
+            var drivers = car.Drivers.Select(x => new DriverDriveTime(x, Seconds(Driven(x)), Seconds(MAXIMUM_DRIVER_SECONDS - Driven(x)))).ToArray();
+            context.Set(car, driveTime, new CarDriveTime(Seconds(car.Drivers.Sum(Driven)), drivers));
         }
+
+        // null until the driver has been in the car
+        private static double Driven(IDataCacheDriver driver) => driver.DrivingTime ?? 0;
 
         private static TimeSpan Seconds(double seconds) => TimeSpan.FromSeconds(Math.Max(0, Math.Round(seconds)));
     }
